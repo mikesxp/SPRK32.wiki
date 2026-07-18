@@ -1,4 +1,4 @@
-The VMS employs a unified linear memory model.
+The SPRK32 employs a unified linear memory model.
 Memory is divided into:
 
 **ROM** <br>
