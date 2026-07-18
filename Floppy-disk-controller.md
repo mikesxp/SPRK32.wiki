@@ -12,16 +12,16 @@ The FDC exposes its interface to the host system via memory-mapped registers. Al
 
 ### Register Bitmasks
 
-#### Control Register (`FDC_CTRL_ADDR`)
+#### Control Register
 
 * `Motor`: Drive motor state (1 = ON, 0 = OFF).
 * `Head`: Active head selection
 * `DMA enabled`: Toggles data transfer mode (1 = DMA Enabled, 0 = Programmed I/O Mode).
 
-#### Status Register (`FDC_STATUS_ADDR`)
+#### Status Register
 
 * `Busy`: Set when processing a command sequence or mechanical movement.
-* `DRQ`: Data Request flag. Indicates a byte is ready to read or write in `FDC_DATA_ADDR`.
+* `DRQ`: Data Request flag. Indicates a byte is ready to read or write in `Data`.
 * `Error`: Latches to high when an operation encounters a failure.
 * `Track0`: Active when the physical head rests at Track 0.
 * `Seek done`: Indicates a Seek or Recalibrate sequence finished successfully.
@@ -33,14 +33,14 @@ The FDC exposes its interface to the host system via memory-mapped registers. Al
 
 ## Command Set Reference
 
-Commands are dispatched by writing a single command byte directly to `FDC_DATA_ADDR`. For multi-byte command strings, any required arguments must follow sequentially through the same address register.
+Commands are dispatched by writing a single command byte directly to `Data`. For multi-byte command strings, any required arguments must follow sequentially through the same address register.
 
 ### `Recal`
 
 Resets the drive head back to physical Track 0, spins up the motor, and establishes baseline track coordinates.
 
 * **Arguments:** None.
-* **Interrupt Behavior:** Raises an IRQ when `FDC_STATUS_TRACK0` and `FDC_STATUS_SEEK_DONE` flags latch.
+* **Interrupt Behavior:** Raises an IRQ when `Track0` and `Seek done` flags latch.
 
 ### `Seek`
 
@@ -58,7 +58,7 @@ Reads a block from the virtual track/sector layout into memory. Spun-down motors
 
 ### `Write`
 
-Writes a block from memory to the virtual layout. Fails immediately if the drive latches `FDC_STATUS_WRITE_PROTECTED`.
+Writes a block from memory to the virtual layout. Fails immediately if the drive latches `Write protected`.
 
 * **Arguments:** 2 Bytes (`Track Number`, `Sector Number`).
 * **Interrupt Behavior:** Raises an IRQ when all sector data hits the virtual platter structure.
@@ -68,7 +68,7 @@ Writes a block from memory to the virtual layout. Fails immediately if the drive
 Wipes a target track on the current head setting, writing a standard `0xE5` filler throughout all sectors on that path.
 
 * **Arguments:** 1 Byte (`Track Number`).
-* **Interrupt Behavior:** Immediately signals an IRQ on completion of one virtual disk rotation (`FDC_ROTATION_TIME_NS`).
+* **Interrupt Behavior:** Immediately signals an IRQ on completion of one virtual disk rotation.
 
 ### `Status` / `ID`
 
