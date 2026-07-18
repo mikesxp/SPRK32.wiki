@@ -1,4 +1,3 @@
-# CENTRAL PROCESSING UNIT
 The processor maintains four general-purpose registers.
 
 ```
