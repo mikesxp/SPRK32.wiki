@@ -142,7 +142,8 @@ ROL Rn, imm8
 ROR Rn, imm8
 
 ; BLOCK_FLAGS
-CMP Rn, Rm
+CMP A, Rn
+CMP I, Rn
 CMP A, imm
 CMP I, imm
 
