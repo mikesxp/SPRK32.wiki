@@ -82,9 +82,9 @@ MOV Rn, [I + disp8] (16)
 MOV Rn, [I + disp8] (32)
 
 ; BLOCK_STORE_IDX
-ST [I + disp8], Rn (8)
-ST [I + disp8], Rn (16)
-ST [I + disp8], Rn (32)
+MOV [I + disp8], Rn (8)
+MOV [I + disp8], Rn (16)
+MOV [I + disp8], Rn (32)
 
 ; BLOCK_LOAD_IND
 MOV Rn, [I] (8)
@@ -92,9 +92,9 @@ MOV Rn, [I] (16)
 MOV Rn, [I] (32)
 
 ; BLOCK_STORE_IND
-ST [I], Rn (8)
-ST [I], Rn (16)
-ST [I], Rn (32)
+MOV [I], Rn (8)
+MOV [I], Rn (16)
+MOV [I], Rn (32)
 
 ; BLOCK_ARITH
 ADD Rn, Rm
