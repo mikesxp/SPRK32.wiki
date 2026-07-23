@@ -67,6 +67,8 @@ JC imm32
 JNC imm32
 JS imm32
 JNS imm32
+JO imm32
+JNO imm32
 
 ; BLOCK_MOVE
 MOV Rn, Rn
