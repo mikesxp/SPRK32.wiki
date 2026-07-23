@@ -56,7 +56,10 @@ SBC A, imm8
 
 INT imm8
 
+JMP imm8
+JMP imm16
 JMP imm32
+CALL imm16
 CALL imm32
 RTS
 RTI
