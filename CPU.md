@@ -69,7 +69,7 @@ JS imm32
 JNS imm32
 
 ; BLOCK_MOVE
-MOV Rn, Rm
+MOV Rn, Rn
 
 ; BLOCK_LOAD_IMM
 MOV Rn, imm8
@@ -97,27 +97,27 @@ MOV [I], Rn (16)
 MOV [I], Rn (32)
 
 ; BLOCK_ARITH
-ADD Rn, Rm
-ADC Rn, Rm
-SUB Rn, Rm
-SBC Rn, Rm
+ADD A, Rn
+ADC A, Rn
+SUB A, Rn
+SBC A, Rn
 
 ; BLOCK_MULDIV
-MUL Rn
-IMUL Rn
-DIV Rn
-IDIV Rn
+MUL A, Rn
+IMUL A, Rn
+DIV A, Rn
+IDIV A, Rn
 
 ; BLOCK_LOGIC
-AND Rn
-OR Rn
-XOR Rn
+AND A, Rn
+OR A, Rn
+XOR A, Rn
 
 ; BLOCK_SHIFT
-SHL Rn, Rm
-SHR Rn, Rm
-ROL Rn, Rm
-ROR Rn, Rm
+SHL A, Rn
+SHR A, Rn
+ROL A, Rn
+ROR A, Rn
 
 ; BLOCK_BIT
 BIT Rn, imm8
@@ -131,15 +131,15 @@ NOT Rn
 NEG Rn
 
 ; BLOCK_ALU_IMM
-ADD Rn, imm8
-ADC Rn, imm8
-SUB Rn, imm8
-SBC Rn, imm8
+ADD A, imm8
+ADC A, imm8
+SUB A, imm8
+SBC A, imm8
 
-SHL Rn, imm8
-SHR Rn, imm8
-ROL Rn, imm8
-ROR Rn, imm8
+SHL A, imm8
+SHR A, imm8
+ROL A, imm8
+ROR A, imm8
 
 ; BLOCK_FLAGS
 CMP A, Rn
