@@ -39,21 +39,23 @@ Most arithmetic instructions operate on the Accumulator Register (A), while X, Y
 Below is the entire instruction set:
 ```
 ; Rn = A, X, Y, I
-; BLOCK_SYSTEM
 NOP
 HALT
 PUSHF
 POPF
 
+STC
+CLC
+STI
+CLI
+
+ADD A, imm8
+ADC A, imm8
+SUB A, imm8
+SBC A, imm8
+
 INT imm8
 
-MOV SP, Rn
-MOV Rn, SP
-
-PUSH Rn
-POP Rn
-
-; BLOCK_FLOW
 JMP imm32
 CALL imm32
 RTS
@@ -70,87 +72,72 @@ JNS imm32
 JO imm32
 JNO imm32
 
-; BLOCK_MOVE
 MOV Rn, Rn
 
-; BLOCK_LOAD_IMM
 MOV Rn, imm8
 MOV Rn, imm16
 MOV Rn, imm32
 
-; BLOCK_LOAD_IDX
 MOV Rn, [I + disp8] (8)
 MOV Rn, [I + disp8] (16)
 MOV Rn, [I + disp8] (32)
 
-; BLOCK_STORE_IDX
 MOV [I + disp8], Rn (8)
 MOV [I + disp8], Rn (16)
 MOV [I + disp8], Rn (32)
 
-; BLOCK_LOAD_IND
 MOV Rn, [I] (8)
 MOV Rn, [I] (16)
 MOV Rn, [I] (32)
 
-; BLOCK_STORE_IND
 MOV [I], Rn (8)
 MOV [I], Rn (16)
 MOV [I], Rn (32)
 
-; BLOCK_ARITH
 ADD A, Rn
 ADC A, Rn
 SUB A, Rn
 SBC A, Rn
 
-; BLOCK_MULDIV
 MUL A, Rn
 IMUL A, Rn
 DIV A, Rn
 IDIV A, Rn
 
-; BLOCK_LOGIC
 AND A, Rn
 OR A, Rn
 XOR A, Rn
+AND A, imm8
+OR A, imm8
+XOR A, imm8
 
-; BLOCK_SHIFT
 SHL A, Rn
 SHR A, Rn
 ROL A, Rn
 ROR A, Rn
 
-; BLOCK_BIT
 BIT Rn, imm8
 SET Rn, imm8
 RES Rn, imm8
 
-; BLOCK_UNARY
 INC Rn
 DEC Rn
 NOT Rn
 NEG Rn
-
-; BLOCK_ALU_IMM
-ADD A, imm8
-ADC A, imm8
-SUB A, imm8
-SBC A, imm8
 
 SHL A, imm8
 SHR A, imm8
 ROL A, imm8
 ROR A, imm8
 
-; BLOCK_FLAGS
+MOV SP, Rn
+MOV Rn, SP
+
+PUSH Rn
+POP Rn
+
 CMP A, Rn
 CMP I, Rn
 CMP A, imm
 CMP I, imm
-
-STC
-CLC
-STI
-CLI
 ```
