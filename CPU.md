@@ -1,17 +1,5 @@
-The processor maintains four general-purpose registers.
-
-```
-A    Primary accumulator
-X    General-purpose register
-Y    General-purpose register
-I    Index register
-```
-
-The accumulator is intended for arithmetic, logical operations and communication with peripheral hardware.
-The X and Y registers provide temporary storage during calculations and address manipulation.
-The I register serves as the system index register and is primarily intended for indexed memory addressing.
-
-The processor status is a special register (like instruction pointer) and contains six hardware flags:
+The processor maintains 8 general-purpose registers.
+The processor status (is a special register, like instruction pointer) contains six hardware flags:
 
 **ZERO** <br>
 Set whenever the result of an operation equals zero.
@@ -34,113 +22,117 @@ Indicates that processor execution has stopped until an external event occurs.
 ## Instruction set
 Instructions are organized into functional classes rather than fixed execution units. This arrangement permits a small decoder while maintaining a versatile programming model suitable for systems software, games, and embedded applications.
 
-Most arithmetic instructions operate on the Accumulator Register (A), while X, Y and I provide general-purpose storage and indexed addressing.
-
 Below is the entire instruction set:
 ```
-; Rn = A, X, Y, I
-NOP
-HALT
-PUSHF
-POPF
+; rN/rN = r0-r7
+hlt
 
-STC
-CLC
-STI
-CLI
+push flags
+pop flags
 
-ADD A, imm8
-ADC A, imm8
-SUB A, imm8
-SBC A, imm8
+stc
+clc
+sti
+cli
 
-INT imm8
+int imm8
 
-JMP imm8
-JMP imm16
-JMP imm32
-CALL imm16
-CALL imm32
-RTS
-RTI
+jmp rel24
+call rel24
 
-JMP Rn
+ret
+iret
 
-JZ imm32
-JNZ imm32
-JC imm32
-JNC imm32
-JS imm32
-JNS imm32
-JO imm32
-JNO imm32
+call rN
+jmp rN
 
-MOV Rn, Rn
+jz  rel16
+jnz rel16
+jo	rel16
+jno	rel16
+jc	rel16
+jnc	rel16
+js	rel16
+jns	rel16
 
-MOV Rn, imm8
-MOV Rn, imm16
-MOV Rn, imm32
+ja  rel16
+; jae = jnc
+; jb  = jc
+jbe	rel16
+jl	rel16
+jle	rel16
+jg	rel16
+jge	rel16
 
-MOV Rn, [I + disp8] (8)
-MOV Rn, [I + disp8] (16)
-MOV Rn, [I + disp8] (32)
+mov rN, rN/imm8/imm16/imm32
+movb rN, [imm32]
+movh rN, [imm32]
+movw rN, [imm32]
 
-MOV [I + disp8], Rn (8)
-MOV [I + disp8], Rn (16)
-MOV [I + disp8], Rn (32)
+movb [imm32], rN
+movh [imm32], rN
+movw [imm32], rN
 
-MOV Rn, [I] (8)
-MOV Rn, [I] (16)
-MOV Rn, [I] (32)
+movb rN, [rN + disp8]
+movh rN, [rN + disp8]
+movw rN, [rN + disp8]
 
-MOV [I], Rn (8)
-MOV [I], Rn (16)
-MOV [I], Rn (32)
+movb [rN + disp8], rN
+movh [rN + disp8], rN
+movw [rN + disp8], rN
 
-ADD A, Rn
-ADC A, Rn
-SUB A, Rn
-SBC A, Rn
+movb rN, [rN]
+movh rN, [rN]
+movw rN, [rN]
 
-MUL A, Rn
-IMUL A, Rn
-DIV A, Rn
-IDIV A, Rn
+movb [rN], rN
+movh [rN], rN
+movw [rN], rN
 
-AND A, Rn
-OR A, Rn
-XOR A, Rn
-AND A, imm8
-OR A, imm8
-XOR A, imm8
+lea rN, [rM + disp8]
 
-SHL A, Rn
-SHR A, Rn
-ROL A, Rn
-ROR A, Rn
+add rN, rN/imm8/imm16/imm32
+adc rN, rN/imm8/imm16/imm32
+sub rN, rN/imm8/imm16/imm32
+sbc rN, rN/imm8/imm16/imm32
 
-BIT Rn, imm8
-SET Rn, imm8
-RES Rn, imm8
+mul rN, rN/imm8/imm16/imm32
+imul rN, rN/imm8/imm16/imm32
+div rN, rN/imm8/imm16/imm32
+idiv rN, rN/imm8/imm16/imm32
 
-INC Rn
-DEC Rn
-NOT Rn
-NEG Rn
+and rN, rN/imm8/imm16/imm32
+or rN, rN/imm8/imm16/imm32
+xor rN, rN/imm8/imm16/imm32
+test rN, rN/imm8/imm16/imm32
 
-SHL A, imm8
-SHR A, imm8
-ROL A, imm8
-ROR A, imm8
+shl rN, rN/imm8/imm16/imm32
+shr rN, rN/imm8/imm16/imm32
+sar rN, rN/imm8/imm16/imm32
+rol rN, rN/imm8/imm16/imm32
+ror rN, rN/imm8/imm16/imm32
 
-MOV SP, Rn
-MOV Rn, SP
+bset rN, rN/imm8/imm16/imm32
+bres rN, rN/imm8/imm16/imm32
+cmp rN, rN/imm8/imm16/imm32
 
-PUSH Rn
-POP Rn
+inc rN
+dec rN
+not rN
+neg rN
 
-CMP A, Rn
-CMP I, Rn
-CMP A, imm
-CMP I, imm
+mov rN, xr
+mov xr, rN
+
+mov sp, rN
+mov rN, sp
+
+add sp, rN/imm8/imm16/imm32
+sub sp, rN/imm8/imm16/imm32
+
+push rN
+pop rN
+
+sxb rN
+sxh rN
 ```
